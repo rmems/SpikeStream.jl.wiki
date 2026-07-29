@@ -1,5 +1,9 @@
 # Window Semantics
 
+![Wiki hero](assets/hero-16x9.jpg)
+
+*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
+
 Important for fixtures and interoperability (LIM-41).
 
 ## `spike_count` / `spike_density`

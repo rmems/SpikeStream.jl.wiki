@@ -1,5 +1,9 @@
 # Fixtures (LIM-41)
 
+![Wiki hero](assets/hero-16x9.jpg)
+
+*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
+
 Path: `test/fixtures/spike_vectors.json`  
 Loaded in tests via **JSON** (test-only dependency).
 

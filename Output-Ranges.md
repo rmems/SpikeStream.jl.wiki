@@ -1,5 +1,9 @@
 # Output Ranges
 
+![Wiki hero](assets/hero-16x9.jpg)
+
+*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
+
 Documented in README; tests and fixtures assert these. **Do not change without updating docs and fixtures.**
 
 | API | Range / shape |

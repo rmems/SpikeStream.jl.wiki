@@ -1,5 +1,9 @@
 # API Reference
 
+![Wiki hero](assets/hero-16x9.jpg)
+
+*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
+
 All functions take `spike_times::AbstractVector{<:Real}` unless noted. Internally, times are often sorted as `Float64`.
 
 ## `spike_count(spike_times; t_start=nothing, t_end=nothing) -> Int`

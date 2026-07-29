@@ -1,5 +1,9 @@
 # Overview
 
+![Wiki hero](assets/hero-16x9.jpg)
+
+*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
+
 Wiki map for **Limen-Neural/SpikeStream.jl**, grounded in package `main` @ `d2229e2`.
 
 Devin org wiki (if available):  
