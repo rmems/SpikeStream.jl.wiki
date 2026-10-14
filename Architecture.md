@@ -17,7 +17,7 @@ Spike-stream **feature extraction** only:
 
 | Capability | Owner |
 |------------|--------|
-| Hurst exponent | [kinetic-signals](https://github.com/Limen-Neural/kinetic-signals) |
+| Hurst exponent | [kinetic-signals](https://github.com/rmems/kinetic-signals) |
 | Hawkes intensity | kinetic-signals |
 | GBM surprise Z-score | kinetic-signals |
 | Entropy / volatility | kinetic-signals |
@@ -43,6 +43,6 @@ Removed from SpikeStream (do not reintroduce): `compute_hurst`, `compute_hawkes`
 
 ---
 
-*Last updated: July 29, 2026*
-*Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `d2229e2` (main)*
+*Last updated: October 14, 2026*
+*Updated by: Wiki Keeper (Grok Bot)*
+*Package tip reference: `5001d5e` (main)*

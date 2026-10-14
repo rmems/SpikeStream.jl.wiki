@@ -33,10 +33,10 @@ SpikeStream.jl/
 | version | `0.1.0` |
 | deps | `Statistics` only |
 | test extras | `Test`, `JSON` (fixture load) |
-| julia compat | `1.9, 1.10, 1.11, 1.12` |
+| julia compat | `"1.13"` (CI pins `1.13.0`) |
 
 ---
 
-*Last updated: July 29, 2026*
-*Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `d2229e2` (main)*
+*Last updated: October 14, 2026*
+*Updated by: Wiki Keeper (Grok Bot)*
+*Package tip reference: `5001d5e` (main)*

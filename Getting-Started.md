@@ -8,9 +8,8 @@
 
 ```julia
 using Pkg
-Pkg.add("SpikeStream")
-# or git / path for unreleased work:
-# Pkg.add(url="https://github.com/Limen-Neural/SpikeStream.jl")
+# Not yet registered in the Julia General registry; install from GitHub:
+Pkg.add(url="https://github.com/rmems/SpikeStream.jl")
 ```
 
 From a clone:
@@ -52,6 +51,6 @@ git diff --exit-code
 
 ---
 
-*Last updated: July 29, 2026*
-*Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `d2229e2` (main)*
+*Last updated: October 14, 2026*
+*Updated by: Wiki Keeper (Grok Bot)*
+*Package tip reference: `5001d5e` (main)*

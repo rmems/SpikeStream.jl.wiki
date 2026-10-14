@@ -17,6 +17,6 @@ Documented in README; tests and fixtures assert these. **Do not change without u
 
 ---
 
-*Last updated: July 29, 2026*
-*Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `d2229e2` (main)*
+*Last updated: October 14, 2026*
+*Updated by: Wiki Keeper (Grok Bot)*
+*Package tip reference: `5001d5e` (main)*

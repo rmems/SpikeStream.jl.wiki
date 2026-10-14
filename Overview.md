@@ -4,10 +4,8 @@
 
 *Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
 
-Wiki map for **Limen-Neural/SpikeStream.jl**, grounded in package `main` @ `d2229e2`.
+Wiki map for **rmems/SpikeStream.jl**, grounded in package `main` @ `5001d5e`.
 
-Devin org wiki (if available):  
-https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/SpikeStream.jl?branch=main
 
 ## Page Map
 
@@ -29,6 +27,6 @@ https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/SpikeStrea
 
 ---
 
-*Last updated: July 29, 2026*
-*Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `d2229e2` (main)*
+*Last updated: October 14, 2026*
+*Updated by: Wiki Keeper (Grok Bot)*
+*Package tip reference: `5001d5e` (main)*

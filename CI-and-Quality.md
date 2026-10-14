@@ -8,7 +8,7 @@
 
 | Job | Matrix / notes |
 |-----|----------------|
-| test | Julia `min`, `1`, `pre` · ubuntu-latest · julia-buildpkg + julia-runtest |
+| test | Julia `1.13.0` only · ubuntu-latest · julia-buildpkg + julia-runtest |
 | lint-format | Julia 1 · JuliaFormatter default · `git diff --exit-code` |
 
 Triggers: push to main/master/feature/**/scope/**, PRs, workflow_dispatch.  
@@ -31,6 +31,6 @@ Logic, output ranges, SPDX, no secrets, CI credential hygiene. Ignore agent scra
 
 ---
 
-*Last updated: July 29, 2026*
-*Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `d2229e2` (main)*
+*Last updated: October 14, 2026*
+*Updated by: Wiki Keeper (Grok Bot)*
+*Package tip reference: `5001d5e` (main)*

@@ -6,9 +6,9 @@
 
 **Spike-stream feature extraction for spiking neural systems.**
 
-**Version:** 0.1.0 | **Julia:** 1.9–1.12 | **License:** MIT OR Apache-2.0
+**Version:** 0.1.0 | **Julia:** 1.13 | **License:** MIT OR Apache-2.0
 
-SpikeStream.jl extracts statistics and SNN-friendly feature vectors from spike-event time streams. Kinetic / continuous signal dynamics (Hurst, Hawkes, GBM surprise, entropy, volatility) live in the Rust sibling **[kinetic-signals](https://github.com/Limen-Neural/kinetic-signals)** — not here.
+SpikeStream.jl extracts statistics and SNN-friendly feature vectors from spike-event time streams. Kinetic / continuous signal dynamics (Hurst, Hawkes, GBM surprise, entropy, volatility) live in the Rust sibling **[kinetic-signals](https://github.com/rmems/kinetic-signals)** — not here.
 
 ## Public API
 
@@ -59,6 +59,6 @@ Dual-licensed under MIT or Apache-2.0 at your option.
 
 ---
 
-*Last updated: July 29, 2026*
-*Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `d2229e2` (main, through PR #25)*
+*Last updated: October 14, 2026*
+*Updated by: Wiki Keeper (Grok Bot)*
+*Package tip reference: `5001d5e` (main)*
