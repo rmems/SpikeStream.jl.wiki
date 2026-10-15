@@ -12,7 +12,7 @@ helpers (`src/spike_features.jl`).
 
 ```mermaid
 flowchart TD
-    T[spike_times::AbstractVector{<:Real}] --> S[sort Float64 copy]
+    T["spike_times (AbstractVector of Real)"] --> S[sort Float64 copy]
     S --> C[spike_count<br/>inclusive window]
     S --> D[spike_density<br/>count / duration]
     S --> I[isi_stats → isi_stats_sorted<br/>mean, std, min, max, cv]
