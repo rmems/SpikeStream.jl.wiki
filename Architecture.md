@@ -4,6 +4,25 @@
 
 *Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
 
+## Data flow
+
+All public functions sort a `Float64` copy of `spike_times`; the windowed and
+normalized paths reuse the internal `isi_stats_sorted` / `detect_bursts_sorted`
+helpers (`src/spike_features.jl`).
+
+```mermaid
+flowchart TD
+    T[spike_times::AbstractVector{<:Real}] --> S[sort Float64 copy]
+    S --> C[spike_count<br/>inclusive window]
+    S --> D[spike_density<br/>count / duration]
+    S --> I[isi_stats → isi_stats_sorted<br/>mean, std, min, max, cv]
+    S --> B[detect_bursts → detect_bursts_sorted<br/>max_isi=0.02, min_spikes=3]
+    S --> W[windowed_spike_features<br/>half-open windows]
+    W -->|per window| I
+    W -->|per window| B
+    C & D & I & B --> N[normalized_feature_vector<br/>count, density, isi_cv, burst in 0..1]
+```
+
 ## Owns (this package)
 
 Spike-stream **feature extraction** only:
