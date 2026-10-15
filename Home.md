@@ -1,8 +1,6 @@
 # SpikeStream.jl
 
-![Wiki hero](assets/hero-16x9.jpg)
-
-*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
+![Banner](images/banner.jpg)
 
 **Spike-stream feature extraction for spiking neural systems.**
 
