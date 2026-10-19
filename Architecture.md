@@ -6,18 +6,22 @@
 
 ## Data flow
 
-All public functions sort a `Float64` copy of `spike_times`; the windowed and
+All public functions go through `_sorted_finite_times`, which rejects `NaN`/`±Inf`
+with `ArgumentError` and sorts a `Float64` copy once ([#40](https://github.com/rmems/SpikeStream.jl/pull/40)). `normalized_feature_vector`
+reuses that one sorted copy for every component. The windowed and
 normalized paths reuse the internal `isi_stats_sorted` / `detect_bursts_sorted`
 helpers (`src/spike_features.jl`).
 
 ```mermaid
 flowchart TD
-    T["spike_times (AbstractVector of Real)"] --> S[sort Float64 copy]
+    T["spike_times (AbstractVector of Real)"] --> V{all finite?}
+    V -->|no| E[ArgumentError]
+    V -->|yes| S[sort Float64 copy once]
     S --> C[spike_count<br/>inclusive window]
-    S --> D[spike_density<br/>count / duration]
+    S --> D[spike_density<br/>count / duration<br/>explicit bounds: any n]
     S --> I[isi_stats → isi_stats_sorted<br/>mean, std, min, max, cv]
     S --> B[detect_bursts → detect_bursts_sorted<br/>max_isi=0.02, min_spikes=3]
-    S --> W[windowed_spike_features<br/>half-open windows]
+    S --> W[windowed_spike_features<br/>starts t0 + k*step, integer k]
     W -->|per window| I
     W -->|per window| B
     C & D & I & B --> N[normalized_feature_vector<br/>count, density, isi_cv, burst in 0..1]
@@ -62,6 +66,6 @@ Removed from SpikeStream (do not reintroduce): `compute_hurst`, `compute_hawkes`
 
 ---
 
-*Last updated: October 14, 2026*
+*Last updated: October 19, 2026*
 *Updated by: Wiki Keeper (Grok Bot)*
-*Package tip reference: `5001d5e` (main)*
+*Package tip reference: `e98ffef` (main)*

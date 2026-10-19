@@ -9,7 +9,7 @@ Documented in README; tests and fixtures assert these. **Do not change without u
 | API | Range / shape |
 |-----|----------------|
 | `spike_count` | integer `≥ 0` |
-| `spike_density` | real `≥ 0` |
+| `spike_density` | real `≥ 0` (`n / duration` with both bounds given, even for 0 or 1 spike; `0` if a bound is inferred and `n < 2`) |
 | `isi_stats` | all fields `≥ 0` |
 | `detect_bursts` | vector of `UnitRange{Int}` (maybe empty) |
 | `windowed_spike_features` | `count, density, isi_mean, isi_cv, burst_count ≥ 0` |
@@ -17,6 +17,6 @@ Documented in README; tests and fixtures assert these. **Do not change without u
 
 ---
 
-*Last updated: October 14, 2026*
+*Last updated: October 19, 2026*
 *Updated by: Wiki Keeper (Grok Bot)*
-*Package tip reference: `5001d5e` (main)*
+*Package tip reference: `e98ffef` (main)*

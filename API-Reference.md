@@ -4,7 +4,7 @@
 
 *Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
 
-All functions take `spike_times::AbstractVector{<:Real}` unless noted. Internally, times are often sorted as `Float64`.
+All functions take `spike_times::AbstractVector{<:Real}` unless noted. Each one first makes one sorted `Float64` copy and throws `ArgumentError` if any time is `NaN` or `±Inf` ([#40](https://github.com/rmems/SpikeStream.jl/pull/40), [`e98ffef`](https://github.com/rmems/SpikeStream.jl/commit/e98ffef)).
 
 ## `spike_count(spike_times; t_start=nothing, t_end=nothing) -> Int`
 
@@ -12,7 +12,7 @@ Count spikes. With no bounds, returns `length(spike_times)`. With bounds, inclus
 
 ## `spike_density(spike_times; t_start=nothing, t_end=nothing) -> Float64`
 
-`count / duration`. Returns `0.0` if fewer than 2 spikes (cannot infer duration) or non-positive duration. Unspecified `t_start`/`t_end` use data extrema when both missing; partial bounds combine with data min/max.
+`count / duration`. With both `t_start` and `t_end` given, this holds even for 0 or 1 spike (one spike in `[0, 1]` gives `1.0`). If either bound is missing, it is taken from the first or last spike, and fewer than 2 spikes return `0.0`. A non-positive duration returns `0.0`. (Changed in [#40](https://github.com/rmems/SpikeStream.jl/pull/40).)
 
 ## `isi_stats(spike_times) -> NamedTuple`
 
@@ -24,7 +24,7 @@ Contiguous runs where each ISI ≤ `max_isi` and length ≥ `min_spikes`. Indice
 
 ## `windowed_spike_features(...; window_size, step=window_size, t_start, t_end)`
 
-Requires `window_size > 0`, `step > 0`. Returns vector of named tuples:
+Requires `window_size > 0`, `step > 0` (otherwise `ArgumentError`). Returns a `Vector` of named tuples (`WindowFeature`, fields typed `Float64`/`Int`):
 
 ```text
 (t_start, t_end, count, density, isi_mean, isi_cv, burst_count)
@@ -32,7 +32,7 @@ Requires `window_size > 0`, `step > 0`. Returns vector of named tuples:
 
 Burst detection inside windows uses **API defaults** (`max_isi=0.02`, `min_spikes=3`), not fixture-only override params for standalone `detect_bursts`.
 
-See [Window Semantics](Window-Semantics).
+Window starts are `t0 + k*step` for integer `k`, so float drift no longer adds an extra sliver window. See [Window Semantics](Window-Semantics).
 
 ## `normalized_feature_vector(...; t_start, t_end, max_density=1000.0) -> Vector{Float64}`
 
@@ -49,6 +49,6 @@ Uses default burst params (same as windowed features).
 
 ---
 
-*Last updated: October 14, 2026*
+*Last updated: October 19, 2026*
 *Updated by: Wiki Keeper (Grok Bot)*
-*Package tip reference: `5001d5e` (main)*
+*Package tip reference: `e98ffef` (main)*
