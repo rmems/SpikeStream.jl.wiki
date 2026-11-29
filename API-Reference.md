@@ -2,8 +2,6 @@
 
 ![Wiki hero](assets/hero-16x9.jpg)
 
-*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
-
 All functions take `spike_times::AbstractVector{<:Real}` unless noted. Each one first makes one sorted `Float64` copy and throws `ArgumentError` if any time is `NaN` or `±Inf` ([#40](https://github.com/rmems/SpikeStream.jl/pull/40), [`e98ffef`](https://github.com/rmems/SpikeStream.jl/commit/e98ffef)).
 
 ## `spike_count(spike_times; t_start=nothing, t_end=nothing) -> Int`
@@ -50,5 +48,25 @@ Uses default burst params (same as windowed features).
 ---
 
 *Last updated: October 19, 2026*
-*Updated by: Wiki Keeper (Grok Bot)*
 *Package tip reference: `e98ffef` (main)*
+
+## Event, streaming, population, and synchrony APIs
+
+| Task | API |
+|---|---|
+| Represent labeled events or one unit's train | `SpikeEvent`, `SpikeTrain`, `spike_events`, `spike_trains`, `spike_times`, `neuron_id` |
+| Update features incrementally | `SpikeFeatureStream`, `push!`, `snapshot` |
+| Summarize multi-unit activity | `PopulationFeatureSnapshot`, `population_spike_features`, `unit_firing_rates` |
+| Compare timing across units | `coincidence_count`, `coincidence_rate`, `pairwise_synchrony`, `population_synchrony` |
+
+```julia
+using SpikeStream
+stream = SpikeFeatureStream(window = 0.1, step = 0.01)
+push!(stream, SpikeEvent(0.101, 17))
+push!(stream, SpikeEvent(0.104, 83))
+snapshot(stream)
+```
+
+The stream uses nondecreasing event times. It accepts simultaneous events and drops earlier events while incrementing `dropped`. Snapshots describe the active window, which may still be partial. Events older than the active window are evicted, so memory tracks the active units and spikes within the window. Concurrent producers need external synchronization.
+
+[Exports](https://github.com/rmems/SpikeStream.jl/blob/a44980763558df083070dac7aeb2471d03a0df6c/src/SpikeStream.jl) | [Streaming](https://github.com/rmems/SpikeStream.jl/blob/a44980763558df083070dac7aeb2471d03a0df6c/src/spike_stream.jl) | [Population features](https://github.com/rmems/SpikeStream.jl/blob/a44980763558df083070dac7aeb2471d03a0df6c/src/population_features.jl) | [Synchrony](https://github.com/rmems/SpikeStream.jl/blob/a44980763558df083070dac7aeb2471d03a0df6c/src/spike_synchrony.jl)

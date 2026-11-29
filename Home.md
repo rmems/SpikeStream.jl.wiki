@@ -58,5 +58,11 @@ Dual-licensed under MIT or Apache-2.0 at your option.
 ---
 
 *Last updated: October 19, 2026*
-*Updated by: Wiki Keeper (Grok Bot)*
 *Package tip reference: `e98ffef` (main)*
+
+## Refresh references
+
+- Wiki updates by Codex (OpenAI).
+- [Source revision checked](https://github.com/rmems/SpikeStream.jl/tree/a44980763558df083070dac7aeb2471d03a0df6c).
+- [Devin DeepWiki](https://app.devin.ai/org/your-organization-d33af45a/wiki/rmems/SpikeStream.jl?branch=main).
+- [Event, streaming, population, and synchrony APIs](API-Reference#event-streaming-population-and-synchrony-apis).
