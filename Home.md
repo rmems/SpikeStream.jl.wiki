@@ -1,6 +1,8 @@
 # SpikeStream.jl
 
-![Banner](images/banner.jpg)
+![Multiple unit rows of spike marks flow through a transparent sliding time window, revealing a compact feature trace](assets/wiki-cover.png)
+
+*Wiki cover illustration by Codex (OpenAI).*
 
 **Spike-stream feature extraction for spiking neural systems.**
 
